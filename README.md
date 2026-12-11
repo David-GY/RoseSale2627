@@ -27,3 +27,7 @@ If an existing sample session still shows the old catalog, sign out and sign bac
 Install `requirements.txt`, set `ROSE_PUBLIC_DEMO=1`, and run `python app.py`. The sample listens at http://127.0.0.1:8080. Demo admin: 256298. Demo cashiers: 256299 and 256300. Do not enter real payments or personal details.
 
 Vercel uses Flask and `python build_vercel.py`; retain the existing project's sample environment settings. Deployments from GitHub main update the live sample.
+
+## Venue cashier
+
+The [venue cashier](venue-cashier/README.md) runs locally with durable storage and includes the cashier and administrator walkthroughs.
