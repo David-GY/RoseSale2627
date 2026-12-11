@@ -1,0 +1,881 @@
+/* Rose Sale Venue Cashier POS Override
+ * Loaded after style.css; scoped strictly to #cashier-app and its children.
+ * Warm cream POS, dark brown ink, medium blue primary actions, muted pink/lavender accents.
+ * No external dependencies or animations.
+ */
+
+#cashier-app {
+  --venue-surface: #fffdf9;
+  --venue-surface-warm: #f6efe4;
+  --venue-surface-tint: #fbf5ec;
+  --venue-surface-hover: #f5e9ec;
+  --venue-ink: #312521;
+  --venue-ink-muted: #61524b;
+  --venue-blue: #2f5c85;
+  --venue-blue-hover: #224667;
+  --venue-rose: #eed3db;
+  --venue-rose-strong: #c08a9a;
+  --venue-rose-ink: #75384a;
+  --venue-lavender: #eae2f3;
+  --venue-lavender-strong: #a395b8;
+  --venue-border: #d8cdc3;
+  --venue-border-strong: #b9aaa0;
+  --venue-focus: #8f5722;
+  --venue-danger-bg: #fae8e6;
+  --venue-danger-border: #c58881;
+  --venue-danger-ink: #7d2c23;
+  --venue-shadow-sm: 0 1px 2px rgba(49, 37, 33, 0.06);
+  --venue-shadow-md: 0 6px 18px rgba(49, 37, 33, 0.08);
+  color: var(--venue-ink);
+  padding-bottom: 32px;
+}
+
+/* Shared focus, button, input, and disabled refinements */
+#cashier-app :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--venue-focus);
+  outline-offset: 2px;
+}
+
+#cashier-app button,
+#cashier-app .button {
+  border-radius: 9px;
+  border-color: var(--venue-border-strong);
+  color: var(--venue-ink);
+  min-height: 44px;
+}
+
+#cashier-app button:hover:not(:disabled),
+#cashier-app .button:hover {
+  background: var(--venue-surface-hover);
+  border-color: var(--venue-rose-strong);
+}
+
+#cashier-app button:disabled,
+#cashier-app input:disabled,
+#cashier-app select:disabled,
+#cashier-app textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+#cashier-app .primary {
+  background: var(--venue-blue);
+  border-color: var(--venue-blue);
+  color: #ffffff;
+}
+
+#cashier-app .primary:hover:not(:disabled) {
+  background: var(--venue-blue-hover);
+  border-color: var(--venue-blue-hover);
+  color: #ffffff;
+}
+
+#cashier-app .primary:disabled {
+  background: #8f9eab;
+  border-color: #8f9eab;
+  color: #f9f7f4;
+  opacity: 1;
+}
+
+#cashier-app input,
+#cashier-app select,
+#cashier-app textarea {
+  border-color: var(--venue-border-strong);
+  border-radius: 8px;
+  background: var(--venue-surface);
+  color: var(--venue-ink);
+}
+
+#cashier-app input[readonly] {
+  background: var(--venue-surface-warm);
+  color: var(--venue-ink-muted);
+}
+
+#cashier-app .muted {
+  color: var(--venue-ink-muted);
+}
+
+#cashier-app .panel {
+  background: var(--venue-surface);
+  border-color: var(--venue-border);
+  border-radius: 14px;
+  box-shadow: var(--venue-shadow-sm);
+}
+
+/* Compact operational navigation & connection strip */
+#cashier-app .toolbar {
+  background: var(--venue-surface-warm);
+  border-bottom: 1px solid var(--venue-border);
+  padding: 10px 28px;
+  gap: 12px 16px;
+}
+
+#cashier-app .toolbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#cashier-app .toolbar nav button {
+  padding: 8px 16px;
+  font-size: 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--venue-ink);
+}
+
+#cashier-app .toolbar nav button:hover:not(:disabled) {
+  background: var(--venue-surface);
+  border-color: var(--venue-border);
+}
+
+#cashier-app .toolbar nav button.selected {
+  background: var(--venue-rose);
+  border-color: var(--venue-rose-strong);
+  color: var(--venue-ink);
+  box-shadow: inset 0 -2px 0 var(--venue-rose-strong);
+}
+
+#cashier-app .toolbar-status,
+#cashier-app .walkthrough-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#cashier-app .walkthrough-offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: calc(100% - 56px);
+  max-width: 1544px;
+  margin: 12px auto 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--venue-blue);
+}
+
+#cashier-app .walkthrough-offer p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--venue-ink-muted);
+}
+
+#cashier-app #walkthrough {
+  width: min(520px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  padding: clamp(18px, 5vw, 30px);
+  background: var(--venue-surface);
+  color: var(--venue-ink);
+  border-color: var(--venue-border-strong);
+}
+
+#cashier-app #walkthrough-progress {
+  margin: 0 0 8px;
+}
+
+#cashier-app #walkthrough .walkthrough-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+#cashier-app #connection {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--venue-surface);
+  border: 1px solid var(--venue-border-strong);
+  color: var(--venue-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: var(--venue-shadow-sm);
+}
+
+#cashier-app #connection::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--venue-blue);
+  flex-shrink: 0;
+}
+
+/* Visible, compact operational recovery & sync bar */
+#cashier-app .recovery {
+  max-width: 1544px;
+  width: calc(100% - 56px);
+  margin: 12px auto 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border-left: 4px solid var(--venue-lavender-strong);
+  background: var(--venue-surface);
+  font-size: 13px;
+}
+
+#cashier-app .recovery .recovery-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+#cashier-app .recovery #offline-status {
+  margin: 0;
+  flex: 1 1 260px;
+  color: var(--venue-ink);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+#cashier-app .recovery #sync-now {
+  min-height: 40px;
+  padding: 7px 16px;
+  font-size: 13px;
+  background: var(--venue-lavender);
+  border-color: var(--venue-lavender-strong);
+  color: var(--venue-ink);
+  flex-shrink: 0;
+}
+
+#cashier-app .recovery #sync-now:hover:not(:disabled) {
+  background: #dfd3ee;
+  border-color: #8b7ba4;
+}
+
+#cashier-app .recovery .recovery-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 12px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #ece3da;
+}
+
+#cashier-app .recovery details {
+  flex: 1 1 280px;
+  background: var(--venue-surface-warm);
+  border: 1px solid var(--venue-border);
+  border-radius: 9px;
+  padding: 6px 12px;
+}
+
+#cashier-app .recovery details[open] {
+  background: var(--venue-surface-tint);
+  padding: 8px 12px 12px;
+}
+
+#cashier-app .recovery summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--venue-ink);
+  padding: 5px 0;
+}
+
+#cashier-app .recovery details button {
+  min-height: 40px;
+  padding: 7px 12px;
+  font-size: 13px;
+  margin: 8px 8px 0 0;
+}
+
+#cashier-app .recovery details label {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+
+#cashier-app .recovery details p {
+  margin: 8px 0 0;
+  color: var(--venue-ink-muted);
+  font-size: 12.5px;
+}
+
+#cashier-app .recovery #local-records {
+  margin-top: 8px;
+}
+
+/* Alert & success notice banner */
+#cashier-app #notice {
+  max-width: 1544px;
+  width: calc(100% - 56px);
+  margin: 12px auto 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border-left-width: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--venue-ink);
+}
+
+#cashier-app #notice.success {
+  border-left-color: #6f8458;
+}
+
+/* Two-column POS workspace */
+#cashier-app .workspace {
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 24px;
+  padding: 18px 28px 0;
+  max-width: 1600px;
+  align-items: start;
+}
+
+/* Touch-friendly fast catalog */
+#cashier-app .catalog .section-heading {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e9dfd5;
+}
+
+#cashier-app .catalog h1 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0 0 4px;
+  color: var(--venue-ink);
+}
+
+#cashier-app .catalog .flower.small {
+  font-size: 38px;
+  line-height: 1;
+  color: #b5687d;
+  margin-right: 4px;
+}
+
+#cashier-app .catalog .search-label {
+  margin-bottom: 12px;
+  color: var(--venue-ink-muted);
+}
+
+#cashier-app #search {
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 16px;
+  border-width: 1.5px;
+  border-radius: 10px;
+  box-shadow: var(--venue-shadow-sm);
+}
+
+#cashier-app .categories {
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+#cashier-app .categories button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  background: var(--venue-surface);
+  border-color: var(--venue-border-strong);
+}
+
+#cashier-app .categories button.selected {
+  background: var(--venue-lavender);
+  border-color: var(--venue-lavender-strong);
+  color: var(--venue-ink);
+  box-shadow: inset 0 0 0 1px var(--venue-lavender-strong);
+}
+
+#cashier-app .products {
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 12px;
+}
+
+#cashier-app .product {
+  min-height: 144px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--venue-surface);
+  border: 1px solid var(--venue-border);
+  border-top-width: 5px;
+  box-shadow: var(--venue-shadow-sm);
+  gap: 6px;
+  width: 100%;
+}
+
+#cashier-app .product[data-category="Flowers"] {
+  border-top-color: #d090a2;
+}
+
+#cashier-app .product[data-category="Merchandise"] {
+  border-top-color: #a99ac2;
+}
+
+#cashier-app .product[data-category="Extras"] {
+  border-top-color: #b7bc96;
+}
+
+#cashier-app .product:hover:not(:disabled) {
+  background: #fff7f1;
+  border-color: var(--venue-border-strong);
+}
+
+#cashier-app .product:active:not(:disabled) {
+  background: var(--venue-rose);
+}
+
+#cashier-app .product .sku {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--venue-ink-muted);
+}
+
+#cashier-app .product strong {
+  font-size: 16px;
+  line-height: 1.3;
+  margin: 4px 0 auto;
+  color: var(--venue-ink);
+}
+
+#cashier-app .product .price {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--venue-blue);
+  font-variant-numeric: tabular-nums;
+  margin-top: 8px;
+}
+
+#cashier-app .catalog > .muted {
+  margin: 14px 0 0;
+}
+
+/* Clearly prioritized checkout column */
+#cashier-app .checkout {
+  background: var(--venue-surface);
+  border: 1.5px solid var(--venue-border-strong);
+  border-top: 4px solid var(--venue-blue);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--venue-shadow-md);
+  top: 16px;
+}
+
+#cashier-app .checkout-heading {
+  padding-bottom: 6px;
+  border-bottom: 1px solid #ece3da;
+}
+
+#cashier-app .checkout-heading h2 {
+  font-size: 20px;
+  color: var(--venue-ink);
+}
+
+#cashier-app #clear {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--venue-rose-ink);
+  border-radius: 8px;
+}
+
+#cashier-app #clear:hover:not(:disabled) {
+  background: var(--venue-rose);
+  border-color: var(--venue-rose-strong);
+}
+
+#cashier-app #shift-indicator {
+  background: var(--venue-surface-warm);
+  border: 1px solid var(--venue-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--venue-ink);
+}
+
+#cashier-app .cart {
+  min-height: 72px;
+  max-height: 250px;
+  margin-top: 6px;
+  padding-right: 2px;
+}
+
+#cashier-app .cart .empty {
+  background: var(--venue-surface-warm);
+  border: 1px dashed var(--venue-border-strong);
+  border-radius: 9px;
+  padding: 20px 12px;
+  color: var(--venue-ink-muted);
+}
+
+#cashier-app .cart-line {
+  padding: 10px 0;
+  border-bottom: 1px solid #ebe2d9;
+}
+
+#cashier-app .cart-line:last-child {
+  border-bottom: 0;
+}
+
+#cashier-app .cart-line-heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--venue-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+#cashier-app .quantity {
+  gap: 6px;
+  margin-top: 8px;
+}
+
+#cashier-app .quantity button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 6px 10px;
+}
+
+#cashier-app .quantity input {
+  width: 60px;
+  min-height: 40px;
+  padding: 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#cashier-app .quantity .remove {
+  color: var(--venue-rose-ink);
+  background: transparent;
+  border-color: transparent;
+  font-size: 12px;
+}
+
+#cashier-app .quantity .remove:hover:not(:disabled) {
+  background: var(--venue-rose);
+  border-color: var(--venue-rose-strong);
+}
+
+#cashier-app .total {
+  background: var(--venue-surface-warm);
+  border: 1px solid var(--venue-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 8px 0 10px;
+}
+
+#cashier-app .total span {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--venue-ink-muted);
+}
+
+#cashier-app .total strong {
+  font-size: 32px;
+  line-height: 1.1;
+  color: var(--venue-ink);
+}
+
+#cashier-app #payment-options {
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+#cashier-app #payment-options legend {
+  font-size: 13px;
+  color: var(--venue-ink-muted);
+}
+
+#cashier-app .payment-choice {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--venue-border-strong);
+  border-radius: 10px;
+  background: var(--venue-surface);
+  cursor: pointer;
+}
+
+#cashier-app .payment-choice:hover {
+  background: var(--venue-surface-tint);
+  border-color: var(--venue-lavender-strong);
+}
+
+#cashier-app .payment-choice:has(input:checked) {
+  background: var(--venue-lavender);
+  border-color: var(--venue-blue);
+  box-shadow: inset 0 0 0 1px var(--venue-blue);
+}
+
+#cashier-app .cash-tender {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#cashier-app .cash-tender label {
+  margin-bottom: 0;
+}
+
+#cashier-app #received {
+  min-height: 48px;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#cashier-app #exact {
+  min-height: 48px;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: var(--venue-surface-warm);
+  border-color: var(--venue-border-strong);
+  color: var(--venue-ink);
+}
+
+#cashier-app #exact:hover:not(:disabled) {
+  background: var(--venue-rose);
+  border-color: var(--venue-rose-strong);
+}
+
+#cashier-app .change {
+  background: var(--venue-lavender);
+  border: 1px solid var(--venue-lavender-strong);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin: 0 0 12px;
+  align-items: center;
+}
+
+#cashier-app .change strong {
+  color: var(--venue-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+#cashier-app #gcash-note {
+  background: var(--venue-lavender);
+  border: 1px solid var(--venue-lavender-strong);
+  border-radius: 9px;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--venue-ink);
+}
+
+#cashier-app .checkout details {
+  background: var(--venue-surface-warm);
+  border: 1px solid var(--venue-border);
+  border-radius: 9px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+#cashier-app .checkout details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--venue-ink-muted);
+  padding: 2px 0;
+}
+
+#cashier-app .checkout details[open] label {
+  margin: 10px 0 2px;
+}
+
+#cashier-app .checkout .check {
+  background: var(--venue-surface-tint);
+  border: 1px solid var(--venue-border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-bottom: 14px;
+  min-height: 46px;
+  cursor: pointer;
+}
+
+#cashier-app .checkout .check:has(input:checked) {
+  background: var(--venue-rose);
+  border-color: var(--venue-rose-strong);
+}
+
+#cashier-app #checkout {
+  min-height: 54px;
+  padding: 14px 20px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(47, 92, 133, 0.24);
+}
+
+#cashier-app #checkout:disabled {
+  box-shadow: none;
+}
+
+#cashier-app #checkout-note {
+  margin: 10px 0 0;
+  text-align: center;
+}
+
+#cashier-app #discard {
+  width: 100%;
+  margin-top: 10px;
+  background: var(--venue-danger-bg);
+  border-color: var(--venue-danger-border);
+  color: var(--venue-danger-ink);
+}
+
+/* Transactions, Shift, and Admin workspace panels */
+#cashier-app .page-panel {
+  max-width: 1200px;
+  width: calc(100% - 56px);
+  margin: 18px auto 0;
+  padding: 24px 28px;
+}
+
+#cashier-app .page-panel table {
+  font-variant-numeric: tabular-nums;
+}
+
+#cashier-app .page-panel th {
+  background: var(--venue-surface-warm);
+  color: var(--venue-ink);
+  border-bottom-color: var(--venue-border-strong);
+}
+
+#cashier-app .page-panel tbody tr:hover td {
+  background: var(--venue-surface-tint);
+}
+
+#cashier-app .summary-grid div {
+  background: var(--venue-surface-warm);
+  border: 1px solid var(--venue-border);
+  border-radius: 10px;
+}
+
+#cashier-app #admin-tab details {
+  background: var(--venue-surface-warm);
+  border: 1px solid var(--venue-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+#cashier-app #admin-tab details summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+#cashier-app #admin-tab #operator-report {
+  background: var(--venue-surface);
+  border: 1px solid var(--venue-border);
+  border-radius: 8px;
+  padding: 12px;
+  overflow: auto;
+  font-size: 13px;
+}
+
+/* Tablet layout */
+@media (max-width: 1050px) {
+  #cashier-app .toolbar {
+    padding: 10px 18px;
+  }
+
+  #cashier-app .recovery,
+  #cashier-app #notice,
+  #cashier-app .page-panel {
+    width: calc(100% - 36px);
+  }
+
+  #cashier-app .workspace {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 18px;
+    padding: 16px 18px 0;
+  }
+
+  #cashier-app .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #cashier-app .checkout {
+    padding: 16px;
+  }
+}
+
+/* Phone and narrow tablet layout */
+@media (max-width: 700px) {
+  #cashier-app .walkthrough-offer {
+    width: calc(100% - 28px);
+  }
+  #cashier-app .toolbar {
+    padding: 10px 14px;
+    align-items: stretch;
+  }
+
+  #cashier-app .toolbar nav button {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 12px;
+  }
+
+  #cashier-app #connection {
+    align-self: flex-start;
+  }
+
+  #cashier-app .recovery,
+  #cashier-app #notice,
+  #cashier-app .page-panel {
+    width: calc(100% - 28px);
+  }
+
+  #cashier-app .recovery {
+    padding: 10px 12px;
+  }
+
+  #cashier-app .recovery .recovery-status {
+    align-items: stretch;
+  }
+
+  #cashier-app .recovery #sync-now {
+    width: 100%;
+  }
+
+  #cashier-app .workspace {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 14px 14px 0;
+  }
+
+  #cashier-app .checkout {
+    position: static;
+    padding: 16px;
+  }
+
+  #cashier-app .cart {
+    max-height: none;
+  }
+
+  #cashier-app .product {
+    min-height: 128px;
+    padding: 14px;
+  }
+
+  #cashier-app .page-panel {
+    padding: 18px 16px;
+  }
+
+  #cashier-app #history-search.inline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 360px) {
+  #cashier-app .products {
+    grid-template-columns: 1fr;
+  }
+}

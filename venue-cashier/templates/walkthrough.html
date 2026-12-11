@@ -1,0 +1,52 @@
+<section class="panel walkthrough-offer" id="walkthrough-offer" aria-label="Getting started" hidden>
+  <div><strong>Getting started as {{ 'an administrator' if is_admin else 'a cashier' }}</strong>
+  <p>{{ 'Prepare the venue, verify GCash, and reconcile at closing.' if is_admin else 'Open your shift, complete a sale, and handle a disconnect.' }}</p></div>
+  <div class="walkthrough-actions">
+    <button type="button" id="walkthrough-dismiss">Dismiss</button>
+    <button type="button" class="primary" id="walkthrough-start">Start walkthrough</button>
+  </div>
+</section>
+<dialog id="walkthrough" aria-labelledby="walkthrough-title" aria-describedby="walkthrough-progress">
+  <p class="muted" id="walkthrough-progress" aria-live="polite"></p>
+  <h2 id="walkthrough-title" tabindex="-1">{{ 'Administrator walkthrough' if is_admin else 'Cashier walkthrough' }}</h2>
+  {% if is_admin %}
+  <section data-walkthrough-step hidden>
+    <h3 tabindex="-1">Prepare the venue</h3>
+    <p>Check that each till can open the trusted venue address. In <strong>Products</strong>, confirm the active catalog and prices, then record physically received stock under <strong>Stock, cash and backup operations</strong>. Verify the independent backup before opening.</p>
+  </section>
+  <section data-walkthrough-step hidden>
+    <h3 tabindex="-1">Set up each till</h3>
+    <p>Have each cashier open a shift on their own device. Physically set aside their stock before using <strong>Authorize offline stock allocation</strong>. Assign each cashier a numbered paper range, record any opening float, and have the cashier reload to confirm their authorization.</p>
+  </section>
+  <section data-walkthrough-step hidden>
+    <h3 tabindex="-1">Verify and release GCash orders</h3>
+    <p>In <strong>Transactions</strong>, filter for pending GCash. Open the receipt, check the payment in the merchant account, and record its unique reference. Record goods release when handing over the verified order.</p>
+  </section>
+  <section data-walkthrough-step hidden>
+    <h3 tabindex="-1">Reconcile and back up</h3>
+    <p>Resolve pending sales and payments. Have each cashier sync and freeze their allocation on the original device. Record physical stock counts and returns, reconcile drawer cash, and verify the closing backup.</p>
+  </section>
+  {% else %}
+  <section data-walkthrough-step hidden>
+    <h3 tabindex="-1">Open your shift</h3>
+    <p>On your till, open <strong>Shift</strong> and enter a unique opening reference. Confirm your stock allocation and numbered paper book with the administrator. After they authorize your shift, reload online and check the authorization expiry.</p>
+  </section>
+  <section data-walkthrough-step hidden>
+    <h3 tabindex="-1">Build the cart and take payment</h3>
+    <p>In <strong>New sale</strong>, search by name or SKU and adjust quantities in the cart. For cash, enter what you received and check the change. For GCash, record the order as pending and hold the goods until an administrator verifies the payment.</p>
+  </section>
+  <section data-walkthrough-step hidden>
+    <h3 tabindex="-1">Save the sale and find its receipt</h3>
+    <p>After <strong>Complete sale</strong>, wait for the device save or server confirmation. Once the server confirms, use <strong>Transactions</strong> to find or reprint the original receipt. Keep the original record if it needs attention.</p>
+  </section>
+  <section data-walkthrough-step hidden>
+    <h3 tabindex="-1">Handle a disconnect and close</h3>
+    <p>Sell offline only with valid authorization and assigned stock. If local saving fails or authorization expires, use your numbered paper book. When online again, use <strong>Sync</strong>. Before closing, resolve pending records, freeze the allocation from your till, and count the drawer.</p>
+  </section>
+  {% endif %}
+  <div class="walkthrough-actions">
+    <button type="button" id="walkthrough-skip">Close</button>
+    <button type="button" id="walkthrough-back">Back</button>
+    <button type="button" id="walkthrough-next" class="primary">Next</button>
+  </div>
+</dialog>
